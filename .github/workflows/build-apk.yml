@@ -46,7 +46,6 @@ jobs:
         working-directory: rushd
 
       - name: APK বানাও (release)
-        continue-on-error: true
         run: flutter build apk --release --verbose --dart-define-from-file=../.dart-define.json
         working-directory: rushd
 
