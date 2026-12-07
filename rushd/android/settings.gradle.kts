@@ -20,6 +20,16 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
+// Flutter প্লাগইনগুলো (supabase, notifications, permission_handler…)
+// সাবপ্রজেক্ট হিসেবে যোগ করে flutter-plugin-loader — এটা ছাড়া প্লাগইন
+// সাবপ্রজেক্টগুলো বিল্ডে আসেই না, আর অ্যাপ io.flutter embedding,
+// androidx.core/activity কিছুই transitively পায় না (চতুর্থ ক্লাউড
+// বিল্ডে compileReleaseKotlin-এর সব Unresolved reference-এর কারণ)।
+plugins {
+    id("dev.flutter.flutter-plugin-loader") version "1.0.0"
+}
+
 dependencyResolutionManagement {
     repositories {
         google()

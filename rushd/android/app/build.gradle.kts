@@ -35,3 +35,11 @@ android {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // আমাদের Kotlin কোড সরাসরি ব্যবহার করে — তাই direct dependency:
+    // BreakActivity: androidx.activity (ComponentActivity),
+    // TrackingService: androidx.core (NotificationCompat)।
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.activity:activity:1.9.2")
+}
