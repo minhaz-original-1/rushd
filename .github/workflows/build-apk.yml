@@ -46,8 +46,24 @@ jobs:
         working-directory: rushd
 
       - name: APK বানাও (release)
+        continue-on-error: true
         run: flutter build apk --release --verbose --dart-define-from-file=../.dart-define.json
         working-directory: rushd
+
+      # বিল্ড #১০-এ Gradle BUILD SUCCESSFUL হলেও flutter tool APK খুঁজে পায়নি —
+      # তাই APK আসলে কোথায় বানানো হলো সেটা খুঁজে এনে ঠিক জায়গায় বসাই।
+      - name: APK খুঁজে সাজাও
+        if: always()
+        run: |
+          echo "--- all APKs under rushd/build ---"
+          find rushd/build -name "*.apk" -type f 2>/dev/null || true
+          APK=$(find rushd/build -name "app-release.apk" -type f 2>/dev/null | head -1)
+          if [ -z "$APK" ]; then APK=$(find rushd/build -name "*.apk" -type f 2>/dev/null | head -1); fi
+          if [ -z "$APK" ]; then echo "NO APK FOUND under rushd/build"; ls -R rushd/build/app/outputs 2>/dev/null | head -40; exit 1; fi
+          echo "found: $APK"
+          mkdir -p rushd/build/app/outputs/flutter-apk
+          cp "$APK" rushd/build/app/outputs/flutter-apk/app-release.apk
+          ls -la rushd/build/app/outputs/flutter-apk/
 
       - name: APK আপলোড করো
         uses: actions/upload-artifact@v4
