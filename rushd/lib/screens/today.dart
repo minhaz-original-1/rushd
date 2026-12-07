@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import '../store.dart';
 import '../sections/today_sections.dart';
 
-const _prayers = ['ফজর', 'জোহর', 'আসর', 'মাগরিব', 'ইশা'];
+const _prayerLabels = ['ফজর', 'জোহর', 'আসর', 'মাগরিব', 'ইশা'];
 const _prayerKeys = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
 class TodayScreen extends StatefulWidget {
@@ -89,9 +89,9 @@ class _TodayScreenState extends State<TodayScreen> {
           Wrap(
             spacing: 8,
             children: [
-              for (var i = 0; i < _prayers.length; i++)
+              for (var i = 0; i < _prayerLabels.length; i++)
                 Chip(
-                  label: Text(_prayers[i]),
+                  label: Text(_prayerLabels[i]),
                   backgroundColor:
                       _prayers?[_prayerKeys[i]] == 'ontime'
                           ? const Color(0xFFDDF3D5)
