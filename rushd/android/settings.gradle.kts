@@ -31,6 +31,12 @@ pluginManagement {
 // বিল্ডে compileReleaseKotlin-এর সব Unresolved reference-এর কারণ)।
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
+    // Flutter-এর নিজের টেমপ্লেটে এই দুটো এখানেই থাকে (apply false) —
+    // root build.gradle.kts-এ আবার লিখলে flutter-gradle-plugin
+    // দুবার ঘোষণা হয়, আর Gradle "already on the classpath with an
+    // unknown version" বলে বিল্ড #৬-এ থেমে গিয়েছিল। তাই এখানেই রাখা।
+    id("com.android.application") version "8.3.0" apply false
+    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
 }
 
 dependencyResolutionManagement {

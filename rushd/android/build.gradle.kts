@@ -1,8 +1,6 @@
-plugins {
-    id("com.android.application") version "8.3.0" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
-    id("dev.flutter.flutter-gradle-plugin") version "1.0.0" apply false
-}
+// প্লাগইন-সংস্করণ এখানে নয় — settings.gradle.kts-এর plugins ব্লকে
+// (Flutter-এর নিজের টেমপ্লেটের মতো)। এখানে flutter-gradle-plugin
+// আবার লিখলে includeBuild-এর সাথে সংঘর্ষ হয় (বিল্ড #৬-এর কারণ)।
 
 // Flutter-এর প্লাগইন অ্যাপ প্রজেক্টে নিজের রিপো যোগ করে, আর তখন
 // settings-এর dependencyResolutionManagement উপেক্ষিত হয় — তাই
