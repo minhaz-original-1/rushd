@@ -46,7 +46,7 @@ jobs:
         working-directory: rushd
 
       - name: APK বানাও (release)
-        run: flutter build apk --release --dart-define-from-file=../.dart-define.json
+        run: flutter build apk --release --verbose --dart-define-from-file=../.dart-define.json
         working-directory: rushd
 
       - name: APK আপলোড করো
