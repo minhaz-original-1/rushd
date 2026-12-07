@@ -12,6 +12,9 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications-এর জন্য core library desugaring লাগে
+        // (বিল্ড #৭ checkReleaseAarMetadata-তে থেমেছিল)।
+        isCoreLibraryDesugaringEnabled = true
     }
     kotlinOptions {
         jvmTarget = "17"
@@ -42,4 +45,5 @@ dependencies {
     // TrackingService: androidx.core (NotificationCompat)।
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity:1.9.2")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
 }
