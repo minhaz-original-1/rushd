@@ -291,6 +291,21 @@ Future<List<Map<String, dynamic>>> prayersLastDays(int n) async {
   return out;
 }
 
+/// দিনের অবস্থা (নিখুঁত দিনের চিহ্ন) — বন্ধু/রিপোর্টের স্কোরে লাগে।
+Future<List<Map<String, dynamic>>> dayStatesFromCloud() =>
+    _rows('day_states');
+
+/// সব অ্যাপ-ব্যবহার (গত ৭ দিনের শৃঙ্খলা মাপতে)।
+Future<List<Map<String, dynamic>>> appUsageFromCloud() =>
+    _rows('app_usage');
+
+/// সাপ্তাহিক আপলোড লক্ষ্য (একক রো; না থাকলে ৫ — ওয়েবের ডিফল্ট)।
+Future<int> weeklyTargetFromCloud() async {
+  final rows = await _rows('upload_settings');
+  if (rows.isEmpty) return 5;
+  return (rows.first['weeklyTarget'] as num?)?.toInt() ?? 5;
+}
+
 /// দৈনিক লগ (প্রতিফলন + দিনের শেষের তথ্য)।
 /// আকৃতি: {date, screenMinutes, sleepHours, reelsFree, returned,
 ///   reflection: {wentWell, improve, tomorrow}}
@@ -305,7 +320,10 @@ Future<List<Map<String, dynamic>>> distractionLogsFromCloud() =>
     _rows('distraction_logs');
 
 /// আয় (শুধু দেখো — এন্ট্রি দোরেমন যোগ করে)।
-Future<List<Map<String, dynamic>>> incomeFromCloud() => _rows('income');
+/// টেবিলের নাম 'income_entries' (ওয়েবের store.ts দেখো) — 'income' বলে
+/// কোনো টেবিল নেই, আগের নামে পড়লে খালি আসত।
+Future<List<Map<String, dynamic>>> incomeFromCloud() =>
+    _rows('income_entries');
 
 /// স্কিল + অনুশীলন (শুধু দেখো)।
 Future<List<Map<String, dynamic>>> skillsFromCloud() => _rows('skills');

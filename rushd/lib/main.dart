@@ -10,6 +10,8 @@ import 'screens/updates_screen.dart';
 import 'screens/goals_screen.dart';
 import 'screens/clients_screen.dart';
 import 'screens/scripts_screen.dart';
+import 'screens/friend_screen.dart';
+import 'screens/report_screen.dart';
 import 'widgets/profile_panel.dart';
 import 'store.dart';
 
@@ -91,23 +93,24 @@ class _HomeState extends State<Home> {
 
   static const _pages = [
     TodayScreen(),
-    ScriptsScreen(),
+    FriendScreen(),
     ClientsScreen(),
-    TrackingScreen(),
+    ScriptsScreen(),
+    ReportScreen(),
   ];
 
-  // v2.4 — ৪ ট্যাব: আজ, স্ক্রিপ্ট, ক্লায়েন্ট + ট্র্যাকিং
-  // (নেটিভ-শুধু, আসল স্ক্রিন টাইমের জন্য — শেষে)।
+  // v2.6 — ৫ ট্যাব, ওয়েবের মতোই: আজ, বন্ধু, ক্লায়েন্ট, স্ক্রিপ্ট, রিপোর্ট।
+  // ট্র্যাকিং (নেটিভ-শুধু, আসল স্ক্রিন টাইমের জন্য) এখন হেডারের আইকনে;
   // আপডেট = হেডারের ঘণ্টা আইকন (পৃষ্ঠা হিসেবে খোলে);
   // লক্ষ্য = হেডারের চিপ (পৃষ্ঠা হিসেবে খোলে)।
   // ভাঁজ হয়ে গেছে: শেখা (আমল) → আজ; সপ্তাহের পরিকল্পনা + অগ্রগতি → লক্ষ্য;
-  // রিপোর্ট → প্রোফাইল প্যানেল (অবতার ট্যাপ)। রিওয়ার্ড পুরোপুরি বাদ;
-  // অ্যালার্মের কোনো UI নেই।
+  // রিওয়ার্ড পুরোপুরি বাদ; অ্যালার্মের কোনো UI নেই।
   static const _labels = [
     'আজ',
-    'স্ক্রিপ্ট',
+    'বন্ধু',
     'ক্লায়েন্ট',
-    'ট্র্যাকিং',
+    'স্ক্রিপ্ট',
+    'রিপোর্ট',
   ];
 
   @override
@@ -131,6 +134,12 @@ class _HomeState extends State<Home> {
   void _openGoals() {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => const GoalsScreen()),
+    );
+  }
+
+  void _openTracking() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const TrackingScreen()),
     );
   }
 
@@ -179,6 +188,11 @@ class _HomeState extends State<Home> {
           TextButton(
             onPressed: _openGoals,
             child: const Text('লক্ষ্য'),
+          ),
+          IconButton(
+            icon: const Icon(Icons.bar_chart_outlined),
+            tooltip: 'ট্র্যাকিং',
+            onPressed: _openTracking,
           ),
           IconButton(
             icon: const CircleAvatar(
