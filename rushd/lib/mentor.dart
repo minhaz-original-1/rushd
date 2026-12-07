@@ -24,6 +24,7 @@ class MentorData {
   final List<Map<String, dynamic>> leads;
   final List<Map<String, dynamic>> income;
   final List<Map<String, dynamic>> dayStates;
+  final List<Map<String, dynamic>> distractionLogs;
   final int weeklyTarget;
 
   const MentorData({
@@ -37,6 +38,7 @@ class MentorData {
     required this.leads,
     required this.income,
     required this.dayStates,
+    required this.distractionLogs,
     required this.weeklyTarget,
   });
 }
@@ -53,6 +55,7 @@ Future<MentorData> loadMentorData() async {
     _rows('leads'),
     _rows('income_entries'),
     _rows('day_states'),
+    _rows('distraction_logs'),
     weeklyTargetFromCloud(),
   ]);
   return MentorData(
@@ -66,7 +69,8 @@ Future<MentorData> loadMentorData() async {
     leads: results[7] as List<Map<String, dynamic>>,
     income: results[8] as List<Map<String, dynamic>>,
     dayStates: results[9] as List<Map<String, dynamic>>,
-    weeklyTarget: results[10] as int,
+    distractionLogs: results[10] as List<Map<String, dynamic>>,
+    weeklyTarget: results[11] as int,
   );
 }
 
