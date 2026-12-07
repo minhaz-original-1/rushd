@@ -12,6 +12,7 @@ plugins {
 allprojects {
     repositories {
         google()
-        mavenCentral()
+        // Maven Central-এর Google মিরর (429 এড়াতে — settings দেখো)।
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
     }
 }

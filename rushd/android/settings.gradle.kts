@@ -16,7 +16,10 @@ pluginManagement {
 
     repositories {
         google()
-        mavenCentral()
+        // Maven Central-এর Google মিরর — repo.maven.apache.org গিটহাবের
+        // শেয়ার্ড IP-কে 429 (Too Many Requests) দেয় (পঞ্চম বিল্ডের কারণ);
+        // মিররে একই আর্টিফ্যাক্ট, রেট-লিমিট নেই।
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
         gradlePluginPortal()
     }
 }
@@ -33,7 +36,7 @@ plugins {
 dependencyResolutionManagement {
     repositories {
         google()
-        mavenCentral()
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
     }
 }
 rootProject.name = "rushd"
