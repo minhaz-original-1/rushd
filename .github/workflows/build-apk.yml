@@ -1,0 +1,57 @@
+# রুশদ নেটিভ — ফ্রি ক্লাউড বিল্ড (GitHub Actions)
+# পাবলিক রিপোতে Actions মিনিট আনলিমিটেড — কোনো খরচ নেই।
+# Supabase মান (URL + anon key) রিপোর সিক্রেটে থাকে, কোডে নয়।
+name: Rushd cloud build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java 17 বসাও
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Flutter 3.27.4 বসাও
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+          cache: true
+
+      - name: Supabase মান দিয়ে dart-define বানাও
+        run: |
+          python3 - <<'PY'
+          import json, os
+          json.dump(
+            {"SUPABASE_URL": os.environ["SUPABASE_URL"],
+             "SUPABASE_ANON_KEY": os.environ["SUPABASE_ANON_KEY"]},
+            open(".dart-define.json", "w"))
+          print("dart-define written (values not shown)")
+          PY
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+
+      - name: প্যাকেজ নাও
+        run: flutter pub get
+        working-directory: rushd
+
+      - name: APK বানাও (release)
+        run: flutter build apk --release --dart-define-from-file=../.dart-define.json
+        working-directory: rushd
+
+      - name: APK আপলোড করো
+        uses: actions/upload-artifact@v4
+        with:
+          name: rushd-apk
+          path: rushd/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

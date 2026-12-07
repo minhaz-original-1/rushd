@@ -1,0 +1,12 @@
+# রুশদ নেটিভ — গিটে যা যাবে না
+toolchain/
+downloads/
+.dart-define.json
+*.apk
+*.aab
+rushd/build/
+rushd/.dart_tool/
+rushd/.idea/
+**/*.keystore
+**/*.jks
+.env
